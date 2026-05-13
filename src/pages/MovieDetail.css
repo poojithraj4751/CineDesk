@@ -1,0 +1,95 @@
+.detail-banner {
+  position: relative;
+  background: #111111;
+  padding: 40px 0 60px;
+  overflow: hidden;
+}
+.detail-backdrop {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0.5; pointer-events: none;
+}
+.detail-backdrop-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, #111111 0%, rgba(17,17,17,0.7) 100%);
+}
+.detail-banner-content {
+  position: relative; z-index: 1;
+}
+
+/* Header */
+.detail-header {
+  display: grid; grid-template-columns: 280px 1fr; gap: 40px;
+  align-items: flex-start;
+  color: #FFFFFF;
+}
+.detail-poster-wrap {
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+.detail-poster { width: 100%; display: block; }
+.detail-title { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 16px; line-height: 1.1; color: #FFFFFF; }
+.detail-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.meta-pill {
+  display: flex; align-items: center; gap: 6px; padding: 6px 14px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px; font-size: 0.85rem; backdrop-filter: blur(8px);
+  color: #FFFFFF;
+}
+.detail-synopsis { color: #DDDDDD; line-height: 1.8; margin-bottom: 24px; font-size: 0.97rem; }
+.detail-credits { display: flex; flex-direction: column; gap: 10px; }
+.credit-item { display: flex; gap: 12px; }
+.credit-label { color: #AAAAAA; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; min-width: 70px; padding-top: 1px; }
+.credit-value { color: #FFFFFF; font-size: 0.9rem; }
+
+/* Showtimes */
+.showtime-date-group { margin-bottom: 28px; }
+.showtime-date-label {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  color: #333333; font-size: 0.875rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.showtime-cards { display: flex; flex-direction: column; gap: 10px; }
+.showtime-card {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 20px;
+}
+.showtime-venue { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 160px; color: #555555; }
+.showtime-theater { font-size: 0.9rem; font-weight: 600; color: #111111; }
+.showtime-location { font-size: 0.78rem; color: #666666; }
+.showtime-time { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); min-width: 90px; }
+.showtime-price { color: var(--gold-400); font-weight: 600; font-size: 0.95rem; }
+
+/* Reviews */
+.reviews-list { display: flex; flex-direction: column; gap: 12px; }
+.review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.review-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-600); display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); flex-shrink: 0;
+}
+.review-name { font-weight: 600; font-size: 0.9rem; }
+.review-date { font-size: 0.78rem; color: var(--text-muted); }
+.review-stars { color: var(--gold-400); font-size: 0.9rem; margin-left: auto; }
+.review-text { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+/* Star input */
+.star-input { display: flex; gap: 4px; margin-top: 6px; }
+.star-btn {
+  font-size: 1.6rem; background: none; border: none; cursor: pointer;
+  color: var(--text-muted); transition: color var(--transition);
+  padding: 0; line-height: 1;
+}
+.star-btn.filled { color: var(--gold-400); }
+.star-btn:hover { color: var(--gold-400); }
+
+.review-form { display: flex; flex-direction: column; gap: 16px; }
+.ml-auto { margin-left: auto; }
+
+@media (max-width: 768px) {
+  .detail-header { grid-template-columns: 1fr; }
+  .detail-poster-wrap { max-width: 240px; margin: 0 auto; position: static; }
+  .showtime-card { gap: 10px; }
+}

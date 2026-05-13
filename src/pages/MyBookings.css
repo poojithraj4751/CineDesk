@@ -1,0 +1,31 @@
+.bookings-list { display: flex; flex-direction: column; gap: 16px; }
+.booking-card { display: flex; overflow: hidden; }
+.booking-poster-wrap { width: 100px; flex-shrink: 0; }
+.booking-poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+.booking-info { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.booking-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.booking-movie-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.booking-meta { display: flex; flex-wrap: wrap; gap: 10px; color: var(--text-secondary); font-size: 0.82rem; }
+.booking-meta span { display: flex; align-items: center; gap: 4px; }
+.booking-divider { height: 1px; background: var(--border); }
+.booking-seats-row { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.booking-seat-tag {
+  padding: 3px 8px; border-radius: 4px;
+  background: rgba(245,200,66,0.08); border: 1px solid var(--border-gold);
+  font-size: 0.78rem; color: var(--gold-400);
+}
+.booking-price-col { text-align: right; flex-shrink: 0; }
+.booking-total { font-size: 1.2rem; font-weight: 800; color: var(--gold-400); }
+.booking-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+.tab-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bg-600); color: var(--text-muted);
+  width: 18px; height: 18px; border-radius: 50%; font-size: 0.7rem;
+  margin-left: 4px;
+}
+
+@media (max-width: 600px) {
+  .booking-card { flex-direction: column; }
+  .booking-poster-wrap { width: 100%; height: 140px; }
+}

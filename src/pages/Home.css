@@ -1,0 +1,93 @@
+/* ─── Hero ─────────────────────────────────────────────────── */
+.hero {
+  position: relative; min-height: 400px; display: flex; align-items: flex-end;
+  padding-bottom: 40px; margin: 24px auto; max-width: 1240px; border-radius: 16px;
+  background: linear-gradient(to right, rgba(0,0,0,0.8), transparent),
+              var(--hero-bg) center/cover no-repeat;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 620px; color: #FFFFFF; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.hero-title { font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 16px; line-height: 1.1; }
+.hero-synopsis { color: #DDDDDD; font-size: 1rem; line-height: 1.7; margin-bottom: 28px; max-width: 520px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero-dots {
+  position: absolute; bottom: 24px; right: 32px;
+  display: flex; gap: 8px; z-index: 2;
+}
+.hero-dot {
+  width: 8px; height: 8px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.3); transition: all var(--transition);
+}
+.hero-dot.active { background: var(--gold-400); width: 24px; border-radius: 4px; }
+
+/* ─── Search Filter Bar ─────────────────────────────────────── */
+.search-filter-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.search-field { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px; }
+.sf-icon { color: var(--text-muted); flex-shrink: 0; }
+.sf-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text-primary); font-size: 0.95rem; font-family: 'Inter', sans-serif;
+}
+.sf-input::placeholder { color: var(--text-muted); }
+.sf-clear {
+  background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex;
+  transition: color var(--transition);
+}
+.sf-clear:hover { color: var(--text-primary); }
+.filter-toggle { display: flex; align-items: center; gap: 6px; }
+.filter-count {
+  background: var(--gold-400); color: var(--bg-900);
+  width: 18px; height: 18px; border-radius: 50%; font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── Filters ───────────────────────────────────────────────── */
+.filters-row { display: flex; flex-direction: column; gap: 16px; }
+.filter-group { display: flex; flex-direction: column; gap: 8px; }
+.filter-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 5px 14px; border-radius: 999px;
+  background: var(--bg-700); border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 0.82rem; cursor: pointer;
+  transition: all var(--transition);
+}
+.chip:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.chip.active { background: var(--gold-glow); border-color: var(--gold-400); color: var(--gold-400); }
+
+.active-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* ─── Movies Carousel ───────────────────────────────────────────── */
+.movies-carousel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding-bottom: 24px;
+  scroll-snap-type: x mandatory;
+}
+.carousel-item {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+}
+
+/* ─── Empty State ───────────────────────────────────────────── */
+.empty-state {
+  padding: 60px 24px; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+@media (max-width: 768px) {
+  .hero { min-height: 420px; padding-bottom: 48px; }
+  .hero-title { font-size: 1.8rem; }
+  .movies-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+}
+@media (max-width: 480px) {
+  .movies-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}

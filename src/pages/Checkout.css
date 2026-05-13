@@ -1,0 +1,66 @@
+.checkout-grid {
+  display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start;
+}
+.checkout-form-panel { display: flex; flex-direction: column; gap: 20px; }
+.checkout-card { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.checkout-card-header { display: flex; align-items: center; gap: 10px; }
+.checkout-card-header h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+
+.input-error { border-color: var(--accent-red) !important; }
+.field-error { color: var(--accent-red); font-size: 0.78rem; margin-top: -8px; }
+
+.promo-row { display: flex; gap: 10px; }
+.promo-success {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--accent-green); font-size: 0.85rem; margin-top: 4px;
+}
+.promo-hints { color: var(--text-muted); font-size: 0.8rem; }
+
+/* Payment simulation card */
+.payment-sim {}
+.sim-card {
+  background: linear-gradient(135deg, #1a2235, #0d1117);
+  border: 1px solid var(--border-gold); border-radius: 12px;
+  padding: 24px; position: relative; overflow: hidden;
+}
+.sim-card::before {
+  content: ""; position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--gold-glow);
+}
+.sim-chip {
+  width: 40px; height: 30px; border-radius: 5px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.sim-number { font-size: 1.1rem; letter-spacing: 0.15em; color: var(--text-primary); margin-bottom: 12px; position: relative; z-index: 1; }
+.sim-name { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-secondary); position: relative; z-index: 1; }
+
+/* Order Summary */
+.order-summary { padding: 24px; position: sticky; top: 88px; }
+.summary-poster { width: 100%; border-radius: var(--radius-sm); aspect-ratio: 16/9; object-fit: cover; margin-bottom: 16px; }
+.summary-movie-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.summary-meta { display: flex; gap: 8px; color: var(--text-secondary); font-size: 0.85rem; }
+
+.price-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.9rem; }
+.promo-line { color: var(--accent-green); }
+.grand-total { font-size: 1.1rem; font-weight: 700; }
+.grand-total span:last-child { color: var(--gold-400); }
+
+.seat-chip-sm {
+  padding: 3px 8px; border-radius: 4px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--text-secondary);
+}
+
+/* Spinner */
+.spinner {
+  width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: var(--bg-900); border-radius: 50%;
+  animation: spin 0.8s linear infinite; flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+}
