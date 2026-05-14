@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { CheckCircle, Download, Home, Ticket, Calendar, MapPin, Clock } from "lucide-react";
 import "./Confirmation.css";
@@ -49,7 +49,7 @@ export default function Confirmation() {
 
   const handleDownload = () => {
     const content = `
-CINEVAULT TICKET
+CINEDESK TICKET
 ================
 Booking ID: ${booking.id}
 Movie: ${booking.movieTitle}

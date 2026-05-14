@@ -1,5 +1,3 @@
-import React from "react";
-import { Film } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 

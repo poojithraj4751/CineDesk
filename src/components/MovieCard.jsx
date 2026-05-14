@@ -1,6 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { Star, Clock, Globe, Maximize } from "lucide-react";
+import { Star, Clock, Globe } from "lucide-react";
 import "./MovieCard.css";
 
 export default function MovieCard({ movie }) {

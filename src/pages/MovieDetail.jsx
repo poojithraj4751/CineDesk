@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Star, Clock, Globe, Calendar, MapPin, ChevronRight, User, Film } from "lucide-react";
+import { Star, Clock, Globe, Calendar, MapPin, ChevronRight, User } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useToast } from "../components/Toast";
 import "./MovieDetail.css";

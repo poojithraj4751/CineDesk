@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { 
-  Plus, Edit2, Trash2, Eye, ChevronDown, ChevronUp, Search, Filter,
-  LayoutDashboard, Film, Calendar, Ticket, MapPin, TrendingUp, Users, DollarSign
+  Plus, Edit2, Trash2, ChevronDown, ChevronUp, Search,
+  LayoutDashboard, Film, Calendar, Ticket, MapPin, TrendingUp, DollarSign
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useToast } from "../components/Toast";
@@ -37,10 +37,6 @@ export default function Admin() {
   const [expandedBooking, setExpandedBooking] = useState(null);
   const location = useLocation();
 
-  if (!state.user || !state.user.isAdmin) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
   // ─── ANALYTICS ──────────────────────────────────────────
   const stats = useMemo(() => {
     const totalRevenue = state.bookings.reduce((sum, b) => b.status !== "Cancelled" ? sum + b.totalPrice : sum, 0);
@@ -52,6 +48,10 @@ export default function Admin() {
       theaters: theaters.length
     };
   }, [state.bookings, state.movies]);
+
+  if (!state.user || !state.user.isAdmin) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
 
   // ─── MOVIE CRUD ───────────────────────────────────────────
   const openAddMovie = () => { setMovieForm({ ...BLANK_MOVIE }); setMovieModal("add"); };

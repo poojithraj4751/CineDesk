@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import { CreditCard, Tag, User, Mail, Phone, CheckCircle } from "lucide-react";
+import { CreditCard, Tag, User, CheckCircle } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useToast } from "../components/Toast";
 import { PROMO_CODES } from "../data/initialData";
@@ -92,6 +92,7 @@ export default function Checkout() {
       status: "Upcoming",
       bookedAt: new Date().toISOString(),
       user: form,
+      userId: state.user?.uid || "guest", // Link booking to user
     };
     dispatch({ type: "ADD_BOOKING", payload: { booking, seatIds: selectedSeats.map((s) => s.id), showtimeId } });
     navigate("/confirmation", { state: { booking } });

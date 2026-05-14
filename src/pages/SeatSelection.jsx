@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Clock, MapPin, Film, AlertCircle, Timer } from "lucide-react";
+import { Clock, MapPin, AlertCircle, Timer } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import "./SeatSelection.css";
 
@@ -36,7 +36,7 @@ function Seat({ seat, selected, onToggle }) {
 export default function SeatSelection() {
   const { showtimeId } = useParams();
   const navigate = useNavigate();
-  const { state, getSeats, getShowtime, getTheater, getMovie } = useApp();
+  const { getSeats, getShowtime, getTheater, getMovie } = useApp();
 
   const showtime = getShowtime(showtimeId);
   const theater = showtime ? getTheater(showtime.theaterId) : null;
@@ -46,17 +46,25 @@ export default function SeatSelection() {
   const [selected, setSelected] = useState([]);
   const [timer, setTimer] = useState(10 * 60); // 10 min hold
 
+  const isSelecting = selected.length > 0;
+
   // Countdown timer
   useEffect(() => {
-    if (selected.length === 0) { setTimer(10 * 60); return; }
+    if (!isSelecting) { 
+      setTimeout(() => setTimer(10 * 60), 0); 
+      return; 
+    }
     const id = setInterval(() => {
       setTimer((t) => {
-        if (t <= 1) { setSelected([]); return 10 * 60; }
+        if (t <= 1) { 
+          setSelected([]); 
+          return 10 * 60; 
+        }
         return t - 1;
       });
     }, 1000);
     return () => clearInterval(id);
-  }, [selected.length > 0]);
+  }, [isSelecting]);
 
   const toggleSeat = useCallback((seat) => {
     setSelected((prev) => {

@@ -28,23 +28,56 @@
 .hero-dot.active { background: var(--gold-400); width: 24px; border-radius: 4px; }
 
 /* ─── Search Filter Bar ─────────────────────────────────────── */
-.search-filter-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.search-field { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px; }
-.sf-icon { color: var(--text-muted); flex-shrink: 0; }
-.sf-input {
-  flex: 1; background: transparent; border: none; outline: none;
-  color: var(--text-primary); font-size: 0.95rem; font-family: 'Inter', sans-serif;
+.filter-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
-.sf-input::placeholder { color: var(--text-muted); }
-.sf-clear {
-  background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex;
-  transition: color var(--transition);
+
+.filter-info { flex: 1; }
+
+.search-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--text-secondary);
 }
-.sf-clear:hover { color: var(--text-primary); }
-.filter-toggle { display: flex; align-items: center; gap: 6px; }
+
+.search-query {
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.btn-close-search {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-close-search:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.filter-toggle { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .filter-count {
-  background: var(--gold-400); color: var(--bg-900);
-  width: 18px; height: 18px; border-radius: 50%; font-size: 0.7rem; font-weight: 700;
+  background: var(--gold-400); color: #000;
+  width: 20px; height: 20px; border-radius: 50%; font-size: 0.75rem; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
 }
 

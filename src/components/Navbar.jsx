@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Film, Ticket, User, LayoutDashboard, Menu, X, Search, LogIn, LogOut } from "lucide-react";
+import { Film, Ticket, User, LayoutDashboard, Menu, X, Search, LogOut } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import "./Navbar.css";
 
@@ -19,7 +19,16 @@ export default function Navbar() {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchVal.trim()) {
-      navigate(`/?search=${encodeURIComponent(searchVal.trim())}`);
+      const query = searchVal.trim().toLowerCase();
+      // Look for a perfect match in titles
+      const match = state.movies.find(m => m.title.toLowerCase() === query);
+      
+      if (match) {
+        navigate(`/movie/${match.id}`);
+      } else {
+        navigate(`/?search=${encodeURIComponent(searchVal.trim())}`);
+      }
+      
       setSearchOpen(false);
       setSearchVal("");
       setMobileOpen(false);
@@ -60,18 +69,22 @@ export default function Navbar() {
             </Link>
           ))}
           {state.user ? (
-            <div className="user-menu" style={{ display: "flex", alignItems: "center", gap: "16px", marginLeft: "16px" }}>
-              <span style={{ fontSize: "0.9rem", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "6px" }}>
-                <User size={16} /> {state.user.name}
-              </span>
-              <button className="nav-link" style={{ background: "transparent", border: "none", cursor: "pointer" }} onClick={handleLogout}>
-                <LogOut size={16} /> Logout
+            <div className="user-profile-nav">
+              <div className="user-avatar-circle">
+                <User size={18} />
+              </div>
+              <div className="user-info-text desktop-only">
+                <span className="user-name">{state.user.name}</span>
+                <span className="user-role">{state.user.isAdmin ? "Partner" : "Member"}</span>
+              </div>
+              <button className="logout-btn" onClick={handleLogout} title="Logout">
+                <LogOut size={18} />
               </button>
             </div>
           ) : (
-            <div className="navbar-auth" style={{ display: "flex", gap: "10px", marginLeft: "16px" }}>
-              <Link to="/login" state={{ isSignup: false }} className="btn btn-ghost btn-sm" style={{ color: "#FFF", borderColor: "rgba(255,255,255,0.3)" }}>Sign In</Link>
-              <Link to="/login" state={{ isSignup: true }} className="btn btn-gold btn-sm">Sign Up</Link>
+            <div className="navbar-actions" style={{ marginLeft: 8 }}>
+              <Link to="/login" className="btn btn-ghost btn-sm">Sign In</Link>
+              <Link to="/login" className="btn btn-gold btn-sm">Sign Up</Link>
             </div>
           )}
         </div>

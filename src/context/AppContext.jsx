@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { 
-  collection, onSnapshot, doc, setDoc, addDoc, updateDoc, deleteDoc, getDocs, writeBatch, query 
+  collection, onSnapshot, doc, setDoc, addDoc, updateDoc, deleteDoc, getDocs, writeBatch 
 } from "firebase/firestore";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "../lib/firebase";
@@ -38,13 +38,27 @@ export function AppProvider({ children }) {
   // 2. Data Listeners & Seeding
   useEffect(() => {
     const seedIfEmpty = async () => {
+      const DATA_VERSION = "v3"; // Increment this to force re-sync
+      const currentVersion = localStorage.getItem("cinedesk_data_version");
+      
       const movieSnap = await getDocs(collection(db, "movies"));
-      if (movieSnap.empty) {
-        console.log("Seeding Firestore with initial data...");
+      
+      if (movieSnap.empty || currentVersion !== DATA_VERSION) {
+        console.log("Syncing Firestore with updated movie library (Version: " + DATA_VERSION + ")...");
+        localStorage.setItem("cinedesk_data_version", DATA_VERSION);
         const batch = writeBatch(db);
         
+        // Clear existing if needed (optional but better for clean sync)
+        if (!movieSnap.empty) {
+          movieSnap.docs.forEach(d => batch.delete(d.ref));
+        }
+
         initialMovies.forEach(m => batch.set(doc(db, "movies", m.id), m));
         initialTheaters.forEach(t => batch.set(doc(db, "theaters", t.id), t));
+        
+        // Clear and reset showtimes too for consistency
+        const showSnap = await getDocs(collection(db, "showtimes"));
+        showSnap.docs.forEach(d => batch.delete(d.ref));
         initialShowtimes.forEach(s => batch.set(doc(db, "showtimes", s.id), s));
         
         await batch.commit();
@@ -170,6 +184,7 @@ export function AppProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useApp() {
   return useContext(AppContext);
 }

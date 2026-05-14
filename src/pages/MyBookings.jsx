@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, Navigate, useLocation } from "react-router-dom";
-import { Ticket, Calendar, MapPin, Clock, Film, XCircle, ChevronRight } from "lucide-react";
+import { Ticket, Calendar, MapPin, Clock, Film, XCircle } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useToast } from "../components/Toast";
 import Modal from "../components/Modal";
@@ -26,9 +26,10 @@ export default function MyBookings() {
 
   const statuses = ["All", "Upcoming", "Completed", "Cancelled"];
 
-  // Mark past bookings as Completed
+  // Filter bookings for the current user and mark past ones as Completed
   const today = new Date().toISOString().split("T")[0];
   const bookings = state.bookings
+    .filter((b) => b.userId === state.user.uid) // Only show current user's bookings
     .map((b) => (b.status === "Upcoming" && b.date < today ? { ...b, status: "Completed" } : b))
     .reverse(); // newest first
 

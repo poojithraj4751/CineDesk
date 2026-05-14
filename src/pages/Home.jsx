@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, X, ChevronRight } from "lucide-react";
 import { useApp } from "../context/AppContext";
@@ -27,6 +27,11 @@ export default function Home() {
     return () => clearInterval(id);
   }, [featured.length]);
 
+  // Sync search state with URL params
+  useEffect(() => {
+    setSearch(searchParams.get("search") || "");
+  }, [searchParams]);
+
   const filtered = useMemo(() => {
     return state.movies.filter((m) => {
       const q = search.toLowerCase();
@@ -41,11 +46,11 @@ export default function Home() {
   const heroMovie = featured[heroIdx] || state.movies[0];
 
   const activeFilters = [genre !== "All" && genre, language !== "All" && language, format !== "All" && format].filter(Boolean);
-  const clearFilters = () => { setGenre("All"); setLanguage("All"); setFormat("All"); };
+  const clearFilters = () => { setGenre("All"); setLanguage("All"); setFormat("All"); setSearch(""); };
 
   return (
     <div className="page">
-      {/* Hero */}
+      {/* Hero section code... */}
       {heroMovie && (
         <section className="hero" style={{ "--hero-bg": `url(${heroMovie.backdrop})` }}>
           <div className="hero-overlay" />
@@ -61,7 +66,6 @@ export default function Home() {
               <a href={`/movie/${heroMovie.id}`} className="btn btn-outline">View Details</a>
             </div>
           </div>
-          {/* Hero dot nav */}
           <div className="hero-dots">
             {featured.map((_, i) => (
               <button key={i} className={`hero-dot ${i === heroIdx ? "active" : ""}`} onClick={() => setHeroIdx(i)} />
@@ -70,23 +74,21 @@ export default function Home() {
         </section>
       )}
 
-      {/* Search + Filters */}
+      {/* Filter bar only (Search is now in Navbar) */}
       <section className="section">
         <div className="container">
-          <div className="search-filter-bar card" style={{ padding: "16px 20px" }}>
-            <div className="search-field">
-              <Search size={18} className="sf-icon" />
-              <input
-                className="sf-input"
-                placeholder="Search movies by title or genre…"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && <button className="sf-clear" onClick={() => setSearch("")}><X size={16} /></button>}
+          <div className="filter-bar-header">
+            <div className="filter-info">
+              {search && (
+                <div className="search-status">
+                  Showing results for <span className="search-query">"{search}"</span>
+                  <button className="btn-close-search" onClick={() => clearFilters()}><X size={14} /></button>
+                </div>
+              )}
             </div>
             <button className="btn btn-ghost btn-sm filter-toggle" onClick={() => setFiltersOpen((s) => !s)}>
               <SlidersHorizontal size={16} />
-              Filters
+              Advanced Filters
               {activeFilters.length > 0 && <span className="filter-count">{activeFilters.length}</span>}
             </button>
           </div>
