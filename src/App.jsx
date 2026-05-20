@@ -10,7 +10,10 @@ import Checkout from "./pages/Checkout";
 import Confirmation from "./pages/Confirmation";
 import MyBookings from "./pages/MyBookings";
 import Admin from "./pages/Admin";
+import Transactions from "./pages/Transactions";
+import AdminDashboard from "./pages/AdminDashboard";
 import Login from "./pages/Login";
+import Reset from "./pages/Reset";
 import "./index.css";
 
 export default function App() {
@@ -28,8 +31,11 @@ export default function App() {
                 <Route path="/checkout/:showtimeId" element={<Checkout />} />
                 <Route path="/confirmation" element={<Confirmation />} />
                 <Route path="/my-bookings" element={<MyBookings />} />
+                <Route path="/transactions" element={<Transactions />} />
                 <Route path="/admin" element={<Admin />} />
+                <Route path="/admin-dashboard" element={<AdminDashboard />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/reset" element={<Reset />} />
               </Routes>
             </main>
             <Footer />

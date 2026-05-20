@@ -142,27 +142,60 @@ const dates = Array.from({ length: 5 }, (_, i) => {
   return d.toISOString().split("T")[0];
 });
 
-export const showtimes = [
-  { id: "st1", movieId: "m1", theaterId: "t1", date: dates[0], time: "10:00 AM", format: "2D", price: { Regular: 250, Premium: 380, Recliner: 520 } },
-  { id: "st2", movieId: "m2", theaterId: "t1", date: dates[0], time: "02:30 PM", format: "IMAX", price: { Regular: 320, Premium: 450, Recliner: 600 } },
-  { id: "st3", movieId: "m3", theaterId: "t2", date: dates[0], time: "06:00 PM", format: "IMAX", price: { Regular: 450, Premium: 600, Recliner: 750 } },
-  { id: "st4", movieId: "m4", theaterId: "t1", date: dates[0], time: "11:00 AM", format: "2D", price: { Regular: 250, Premium: 380, Recliner: 520 } },
-  { id: "st5", movieId: "m4", theaterId: "t2", date: dates[1], time: "07:30 PM", format: "IMAX", price: { Regular: 450, Premium: 600, Recliner: 750 } },
-  { id: "st6", movieId: "m5", theaterId: "t3", date: dates[0], time: "03:00 PM", format: "2D", price: { Regular: 320, Premium: 450, Recliner: 600 } },
-  { id: "st7", movieId: "m9", theaterId: "t1", date: dates[0], time: "11:30 AM", format: "2D", price: { Regular: 250, Premium: 380, Recliner: 520 } },
-  { id: "st8", movieId: "m10", theaterId: "t3", date: dates[0], time: "04:00 PM", format: "3D", price: { Regular: 320, Premium: 450, Recliner: 600 } },
-  { id: "st9", movieId: "m7", theaterId: "t2", date: dates[1], time: "08:00 PM", format: "2D", price: { Regular: 320, Premium: 450, Recliner: 600 } },
-];
+export const showtimes = [];
+
+// Generate 6-8 showtimes for each movie
+movies.forEach((movie) => {
+  theaters.forEach((theater) => {
+    // Each movie plays in each theater on 2-3 different dates
+    dates.slice(0, 3).forEach((date, dateIdx) => {
+      const times = ["10:30 AM", "02:15 PM", "06:00 PM", "09:45 PM"];
+      times.forEach((time, timeIdx) => {
+        // Add some randomness/variety
+        if ((movie.id === "m1" && timeIdx % 2 === 0) || 
+            (movie.id === "m2" && timeIdx % 2 !== 0) ||
+            (movie.id === "m3" && dateIdx === 0) ||
+            (movie.id === "m4") || // Big release, many shows
+            (movie.id === "m5" && theater.id === "t3") ||
+            (movie.id === "m7") || // Baahubali 2
+            (movie.id === "m9") || // Game Changer
+            (movie.id === "m10" && timeIdx % 2 === 0)) { // Hanu-Man
+          
+          const format = movie.format[timeIdx % movie.format.length];
+          const basePrice = format === "IMAX" ? 350 : 250;
+          
+          showtimes.push({
+            id: `st-${movie.id}-${theater.id}-${dateIdx}-${timeIdx}`,
+            movieId: movie.id,
+            theaterId: theater.id,
+            date,
+            time,
+            format,
+            price: { 
+              Regular: basePrice, 
+              Premium: basePrice + 130, 
+              Recliner: basePrice + 270 
+            }
+          });
+        }
+      });
+    });
+  });
+});
 
 export function generateSeats(showtimeId, bookedSeats = []) {
   const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
-  const cols = Array.from({ length: 10 }, (_, i) => i + 1);
+  const cols = Array.from({ length: 12 }, (_, i) => i + 1); // 12 columns
   const seats = [];
   rows.forEach((row, rowIdx) => {
     cols.forEach((col) => {
       let category = "Regular";
-      if (rowIdx >= 7) category = "Recliner";
+      // Regular: A, B, C, D (0, 1, 2, 3)
+      // Premium: E, F, G, H (4, 5, 6, 7)
+      // Recliner: I, J (8, 9)
+      if (rowIdx >= 8) category = "Recliner";
       else if (rowIdx >= 4) category = "Premium";
+      
       const seatId = `${showtimeId}-${row}${col}`;
       seats.push({
         id: seatId,
@@ -181,4 +214,7 @@ export const PROMO_CODES = {
   CINE10: 10,
   GOLD20: 20,
   FIRST50: 50,
+  SUPER75: 75,
+  MEGA90: 90,
+  MAGIC99: 99,
 };

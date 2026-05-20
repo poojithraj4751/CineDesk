@@ -1,0 +1,314 @@
+.reset-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 140px);
+  padding: 60px 20px;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(229, 175, 41, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(229, 175, 41, 0.05) 0%, transparent 40%),
+    #0F172A;
+  position: relative;
+  overflow: hidden;
+}
+
+.reset-page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Developer Helper Banner */
+.dev-otp-helper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(229, 175, 41, 0.15);
+  border: 1px solid rgba(229, 175, 41, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.dev-icon {
+  color: var(--gold-400);
+  filter: drop-shadow(0 0 4px rgba(229, 175, 41, 0.6));
+}
+
+.dev-text {
+  color: #fff;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.dev-code {
+  background: rgba(229, 175, 41, 0.25);
+  color: var(--gold-400);
+  font-family: monospace;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(229, 175, 41, 0.4);
+  font-size: 1rem;
+  margin-left: 4px;
+}
+
+.reset-container {
+  width: 100%;
+  max-width: 480px;
+  z-index: 1;
+}
+
+.reset-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.reset-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.reset-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.logo-icon {
+  color: var(--gold-400);
+  filter: drop-shadow(0 0 8px rgba(229, 175, 41, 0.4));
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.logo-text .accent {
+  color: var(--gold-400);
+}
+
+.reset-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Form Styles */
+.reset-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94A3B8;
+  margin-bottom: 8px;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: #64748B;
+  transition: color 0.2s;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--gold-400);
+  background: rgba(15, 23, 42, 0.6);
+  box-shadow: 0 0 0 4px rgba(229, 175, 41, 0.1);
+}
+
+.input:focus + .input-icon {
+  color: var(--gold-400);
+}
+
+/* OTP Inputs Container */
+.otp-inputs-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.otp-input {
+  width: 100%;
+  height: 56px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: var(--gold-400);
+  background: rgba(15, 23, 42, 0.7);
+  box-shadow: 0 0 0 4px rgba(229, 175, 41, 0.1);
+}
+
+/* Resend Timer */
+.otp-timer-container {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.timer-text {
+  color: #64748B;
+  font-size: 0.88rem;
+}
+
+.timer-text .time {
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.resend-btn {
+  background: none;
+  border: none;
+  color: #64748B;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: color 0.2s;
+}
+
+.resend-btn.active {
+  color: var(--gold-400);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.resend-btn.active:hover {
+  color: var(--gold-300);
+}
+
+/* Submit & Navigation */
+.reset-submit {
+  width: 100%;
+  height: 52px;
+  margin-top: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.2s;
+}
+
+.reset-submit:active {
+  transform: scale(0.98);
+}
+
+.btn-arrow {
+  transition: transform 0.2s;
+}
+
+.reset-submit:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.back-to-login {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748B;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #fff;
+}
+
+.back-link:hover svg {
+  transform: translateX(-2px);
+  transition: transform 0.2s;
+}
+
+.back-link svg {
+  transition: transform 0.2s;
+}
+
+/* Animations */
+.animate-fade {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .reset-card {
+    padding: 32px 24px;
+  }
+  .otp-inputs-container {
+    gap: 6px;
+  }
+  .otp-input {
+    height: 48px;
+    font-size: 1.1rem;
+  }
+}

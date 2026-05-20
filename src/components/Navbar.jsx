@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Film, Ticket, User, LayoutDashboard, Menu, X, Search, LogOut } from "lucide-react";
+import { Film, Ticket, User, LayoutDashboard, Menu, X, Search, LogOut, Activity, CreditCard } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import "./Navbar.css";
 
@@ -38,7 +38,11 @@ export default function Navbar() {
   const baseLinks = [{ to: "/", label: "Movies", icon: <Film size={16} /> }];
   const authLinks = state.user ? [
     { to: "/my-bookings", label: "My Bookings", icon: <Ticket size={16} /> },
-    ...(state.user.isAdmin ? [{ to: "/admin", label: "Admin", icon: <LayoutDashboard size={16} /> }] : []),
+    { to: "/transactions", label: "Payments", icon: <CreditCard size={16} /> },
+    ...(state.user.isAdmin ? [
+      { to: "/admin", label: "Admin", icon: <LayoutDashboard size={16} /> },
+      { to: "/admin-dashboard", label: "Analytics", icon: <Activity size={16} /> }
+    ] : []),
   ] : [];
 
   const navLinks = [...baseLinks, ...authLinks];

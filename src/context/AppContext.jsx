@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { 
-  collection, onSnapshot, doc, setDoc, addDoc, updateDoc, deleteDoc, getDocs, writeBatch 
+  collection, onSnapshot, doc, setDoc, addDoc, updateDoc, deleteDoc, getDocs, writeBatch, getDoc 
 } from "firebase/firestore";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "../lib/firebase";
@@ -19,13 +19,23 @@ export function AppProvider({ children }) {
 
   // 1. Auth Listener
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
-        // In a real app, you'd fetch user profile from Firestore too
+        let phone = "";
+        try {
+          const userDoc = await getDoc(doc(db, "users", firebaseUser.uid));
+          if (userDoc.exists()) {
+            phone = userDoc.data().phone || "";
+          }
+        } catch (e) {
+          console.error("Failed to fetch user phone details:", e);
+        }
+
         setUser({
           uid: firebaseUser.uid,
           email: firebaseUser.email,
           name: firebaseUser.displayName || firebaseUser.email.split('@')[0],
+          phone,
           isAdmin: firebaseUser.email === "admin@cinedesk.com"
         });
       } else {
@@ -38,7 +48,7 @@ export function AppProvider({ children }) {
   // 2. Data Listeners & Seeding
   useEffect(() => {
     const seedIfEmpty = async () => {
-      const DATA_VERSION = "v3"; // Increment this to force re-sync
+      const DATA_VERSION = "v5"; // Increment this to force re-sync
       const currentVersion = localStorage.getItem("cinedesk_data_version");
       
       const movieSnap = await getDocs(collection(db, "movies"));

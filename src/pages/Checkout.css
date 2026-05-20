@@ -16,25 +16,15 @@
 }
 .promo-hints { color: var(--text-muted); font-size: 0.8rem; }
 
-/* Payment simulation card */
-.payment-sim {}
-.sim-card {
-  background: linear-gradient(135deg, #1a2235, #0d1117);
-  border: 1px solid var(--border-gold); border-radius: 12px;
-  padding: 24px; position: relative; overflow: hidden;
+/* Payment Section */
+.payment-form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.payment-sim-badges { 
+  display: flex; gap: 16px; align-items: center; justify-content: center; 
+  padding-top: 20px; border-top: 1px solid var(--border);
+  filter: grayscale(1) opacity(0.5); transition: all 0.3s ease;
 }
-.sim-card::before {
-  content: ""; position: absolute; top: -30px; right: -30px;
-  width: 120px; height: 120px; border-radius: 50%;
-  background: var(--gold-glow);
-}
-.sim-chip {
-  width: 40px; height: 30px; border-radius: 5px;
-  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-  margin-bottom: 20px; position: relative; z-index: 1;
-}
-.sim-number { font-size: 1.1rem; letter-spacing: 0.15em; color: var(--text-primary); margin-bottom: 12px; position: relative; z-index: 1; }
-.sim-name { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-secondary); position: relative; z-index: 1; }
+.payment-sim-badges:hover { filter: none; opacity: 1; }
+.payment-sim-badges img { height: 20px; object-fit: contain; }
 
 /* Order Summary */
 .order-summary { padding: 24px; position: sticky; top: 88px; }

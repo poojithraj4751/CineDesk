@@ -96,9 +96,9 @@ export default function SeatSelection() {
   const timerCritical = timer < 60;
 
   const catGroups = [
-    { label: "Recliner", rows: ["I", "J"], color: "var(--accent-green)" },
-    { label: "Premium", rows: ["E", "F", "G", "H"], color: "#8b5cf6" },
     { label: "Regular", rows: ["A", "B", "C", "D"], color: "var(--accent-blue)" },
+    { label: "Premium", rows: ["E", "F", "G", "H"], color: "#8b5cf6" },
+    { label: "Recliner", rows: ["I", "J"], color: "var(--accent-green)" },
   ];
 
   return (
@@ -145,8 +145,11 @@ export default function SeatSelection() {
                   <div key={row} className="seat-row">
                     <span className="row-label">{row}</span>
                     <div className="seats-in-row">
-                      {seatsByRow[row]?.map((seat) => (
-                        <Seat key={seat.id} seat={seat} selected={!!selected.find((s) => s.id === seat.id)} onToggle={toggleSeat} />
+                      {seatsByRow[row]?.map((seat, idx) => (
+                        <div key={seat.id} style={{ display: "contents" }}>
+                          {idx === 6 && <div className="seat-aisle-spacer" />}
+                          <Seat seat={seat} selected={!!selected.find((s) => s.id === seat.id)} onToggle={toggleSeat} />
+                        </div>
                       ))}
                     </div>
                   </div>
